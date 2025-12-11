@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Extractor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+    <div class="max-w-3xl mx-auto p-6 bg-white shadow-lg rounded-lg mt-10">
+        <h2 class="text-2xl font-bold text-center mb-4">📄 Upload Invoice PDF</h2>
+
+        <div class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 p-6 rounded-lg bg-gray-50">
+            <input type="file" id="invoiceFile" class="hidden" onchange="showFileName()">
+            <label for="invoiceFile" class="cursor-pointer px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                Select File
+            </label>
+            <p id="fileName" class="mt-2 text-gray-600"></p>
+        </div>
+
+        <button onclick="uploadFile()" class="w-full mt-4 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">
+            🚀 Upload & Extract
+        </button>
+
+        <h3 class="text-xl font-semibold mt-6">📜 Extracted Invoice Details</h3>
+
+        <div class="grid grid-cols-2 gap-4 mt-4">
+            <div>
+                <label class="block font-medium">Invoice Number</label>
+                <input type="text" id="invNumber" class="w-full p-2 border rounded-lg bg-gray-100" readonly>
+            </div>
+            <div>
+                <label class="block font-medium">PO Number</label>
+                <input type="text" id="poNumber" class="w-full p-2 border rounded-lg bg-gray-100" readonly>
+            </div>
+            <div>
+                <label class="block font-medium">Supplier Name</label>
+                <input type="text" id="supplierName" class="w-full p-2 border rounded-lg bg-gray-100" readonly>
+            </div>
+            <div>
+                <label class="block font-medium">Total Amount</label>
+                <input type="text" id="amount" class="w-full p-2 border rounded-lg bg-gray-100" readonly>
+            </div>
+            <div>
+                <label class="block font-medium">Discount</label>
+                <input type="text" id="discount" class="w-full p-2 border rounded-lg bg-gray-100" readonly>
+            </div>
+            <div>
+                <label class="block font-medium">Tax Amount</label>
+                <input type="text" id="taxAmount" class="w-full p-2 border rounded-lg bg-gray-100" readonly>
+            </div>
+            <div>
+                <label class="block font-medium">VAT Amount</label>
+                <input type="text" id="vat" class="w-full p-2 border rounded-lg bg-gray-100" readonly>
+            </div>
+            <div>
+                <label class="block font-medium">SGST</label>
+                <input type="text" id="sgst" class="w-full p-2 border rounded-lg bg-gray-100" readonly>
+            </div>
+            <div>
+                <label class="block font-medium">CGST</label>
+                <input type="text" id="cgst" class="w-full p-2 border rounded-lg bg-gray-100" readonly>
+            </div>
+            <div>
+                <label class="block font-medium">IGST</label>
+                <input type="text" id="igst" class="w-full p-2 border rounded-lg bg-gray-100" readonly>
+            </div>
+            <div class="col-span-2">
+                <label class="block font-medium">Invoice Amount</label>
+                <input type="text" id="invAmount" class="w-full p-2 border rounded-lg bg-gray-100" readonly>
+            </div>
+        </div>
+
+        <button onclick="readInvoiceDetails()" class="w-full mt-4 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+            🔊 Read Invoice Details
+        </button>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <script>
+        function showFileName() {
+            const fileInput = document.getElementById("invoiceFile");
+            const fileName = document.getElementById("fileName");
+            if (fileInput.files.length > 0) {
+                fileName.textContent = "📂 " + fileInput.files[0].name;
+            } else {
+                fileName.textContent = "";
+            }
+        }
+    </script>
+
+</body>
+</html>
